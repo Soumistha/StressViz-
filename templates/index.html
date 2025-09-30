@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stress Analysis Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Stress Levels vs ?</h1>
+
+        {% if message %}
+            <p class="success">{{ message }}</p>
+        {% endif %}
+
+        <!-- Attribute Selection -->
+        <form method="POST">
+            <label for="attribute">Select Attribute:</label>
+            <select name="attribute" id="attribute">
+                {% for col in columns %}
+                    <option value="{{ col }}" {% if col == selected_attr %}selected{% endif %}>{{ col }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Show Graph</button>
+        </form>
+
+        <!-- Graph -->
+        <div class="graph-container">
+            {% if graphHTML %}
+                {{ graphHTML|safe }}
+            {% endif %}
+        </div>
+
+        <!-- Table Name -->
+        <h2>Table Name: {{ table_name }}</h2>
+		
+		<!-- Custom Query Section -->
+		<div class="query-section">
+			<h2>Run Custom Query</h2>
+			<form method="POST" action="/">
+				<textarea name="query" rows="4" cols="60" placeholder="Enter your SQL query here..."></textarea><br>
+				<button type="submit">Run Query</button>
+			</form>
+
+			<!-- Query Results -->
+			{% if query_result %}
+				<h3>Query Results:</h3>
+				<div class="query-results">
+					<div class="table-container">
+						<table>
+							<tr>
+								{% for col in query_columns %}
+									<th>{{ col }}</th>
+								{% endfor %}
+							</tr>
+							{% for row in query_result %}
+								<tr>
+									{% for col in row %}
+										<td>{{ col }}</td>
+									{% endfor %}
+								</tr>
+							{% endfor %}
+						</table>
+					</div>
+				</div>
+			{% endif %}
+
+			<!-- Query Error -->
+			{% if query_error %}
+				<p class="error">Error: {{ query_error }}</p>
+			{% endif %}
+		</div>
+
+
+
+        <!-- Stress Level Categories -->
+        <h2>Stress Level Categories</h2>
+        <table>
+            <tr>
+                <th>Stress Category</th>
+                <th>Records</th>
+            </tr>
+            {% for cat, count in category_counts.items() %}
+            <tr>
+                <td>{{ cat }}</td>
+                <td>{{ count }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <!-- Add Data Form -->
+        <h2>Let's add new data</h2>
+        <h2 class="heading">How are you feeling today about your ...</h2>
+        <form method="POST" action="/add_data">
+            {% for col in columns %}
+                {% if col in ['anxiety_level','self_esteem','depression'] %}
+                    <label>{{ col }}:</label>
+                    <input type="range" min="0" max="30" value="0" name="{{ col }}" 
+                           oninput="this.nextElementSibling.innerText=this.value">
+                    <span>0</span><br>
+
+                {% elif col == 'mental_health_history' %}
+                    <label>{{ col }}:</label>
+                    <input type="range" min="0" max="1" value="0" name="{{ col }}" 
+                           oninput="this.nextElementSibling.innerText=this.value">
+                    <span>0</span><br>
+
+                {% elif col == 'stress_level' %}
+                    <label>{{ col }}:</label>
+                    <input type="range" min="0" max="2" value="0" name="{{ col }}" 
+                           oninput="this.nextElementSibling.innerText=this.value">
+                    <span>0</span><br>
+
+                {% else %}
+                    <label>{{ col }}:</label>
+                    <input type="range" min="0" max="5" value="0" name="{{ col }}" 
+                           oninput="this.nextElementSibling.innerText=this.value">
+                    <span>0</span><br>
+                {% endif %}
+            {% endfor %}
+            <button type="submit">Add Data</button>
+        </form>
+    </div>
+</body>
+</html>

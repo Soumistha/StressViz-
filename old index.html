@@ -1,0 +1,140 @@
+
+<!-- <!DOCTYPE html> -->
+<!-- <html> -->
+<!-- <head> -->
+    <!-- <title>Stress Dashboard</title> -->
+    <!-- <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> -->
+    <!-- <script src="https://cdn.plot.ly/plotly-latest.min.js"></script> -->
+    <!-- <style> -->
+        <!-- body { -->
+            <!-- font-family: 'Times New Roman', Times, serif; -->
+            <!-- background-color: #f0f4f8; -->
+            <!-- color: #333; -->
+        <!-- } -->
+        <!-- .container { -->
+            <!-- max-width: 1000px; -->
+            <!-- margin: auto; -->
+            <!-- padding: 20px; -->
+        <!-- } -->
+        <!-- h1, h2 { -->
+            <!-- text-align: center; -->
+        <!-- } -->
+        <!-- .centered-text { -->
+            <!-- text-align: center; -->
+            <!-- font-weight: bold; -->
+        <!-- } -->
+        <!-- .centered-title { -->
+            <!-- text-align: center; -->
+            <!-- font-size: 1.5em; -->
+            <!-- font-weight: bold; -->
+            <!-- margin-top: 30px; -->
+        <!-- } -->
+        <!-- .slider-row { -->
+            <!-- display: flex; -->
+            <!-- justify-content: space-between; -->
+            <!-- align-items: center; -->
+            <!-- margin: 10px 0; -->
+        <!-- } -->
+        <!-- .slider-row input[type=range] { -->
+            <!-- width: 60%; -->
+        <!-- } -->
+        <!-- .red-slider { -->
+            <!-- accent-color: #ff4d4d; -->
+        <!-- } -->
+        <!-- table { -->
+            <!-- width: 100%; -->
+            <!-- border-collapse: collapse; -->
+            <!-- margin: 20px 0; -->
+        <!-- } -->
+        <!-- table, th, td { -->
+            <!-- border: 1px solid #333; -->
+        <!-- } -->
+        <!-- th, td { -->
+            <!-- padding: 10px; -->
+            <!-- text-align: center; -->
+        <!-- } -->
+    <!-- </style> -->
+<!-- </head> -->
+<!-- <body> -->
+<!-- <div class="container"> -->
+    <!-- <h1>Stress Levels Dashboard</h1> -->
+
+    <!-- Attribute Selection -->
+    <!-- <form method="POST"> -->
+        <!-- <label for="attribute">Select Attribute:</label> -->
+        <!-- <select name="attribute" id="attribute"> -->
+            <!-- {% for col in df.columns %} -->
+                <!-- {% if col != 'stress_level' %} -->
+                    <!-- <option value="{{ col }}">{{ col.replace('_', ' ').title() }}</option> -->
+                <!-- {% endif %} -->
+            <!-- {% endfor %} -->
+        <!-- </select> -->
+        <!-- <button type="submit">Show Graph</button> -->
+    <!-- </form> -->
+
+    <!-- Graph -->
+    <!-- <div class="graph-container"> -->
+        <!-- {% if graphJSON %} -->
+            <!-- <div id="graph"></div> -->
+            <!-- <script> -->
+                <!-- var graphs = {{ graphJSON | safe }}; -->
+                <!-- Plotly.newPlot('graph', graphs.data, graphs.layout); -->
+            <!-- </script> -->
+        <!-- {% endif %} -->
+    <!-- </div> -->
+
+    <!-- Custom Query -->
+    <!-- <h2>Do You Have Any Custom Queries?</h2> -->
+    <!-- <p class="centered-text">Table Name: <b>stress_data</b></p> -->
+    <!-- <form method="POST" action="/custom-query"> -->
+        <!-- <textarea name="query" rows="4" cols="50" placeholder="Enter SQL query here"></textarea><br> -->
+        <!-- <button type="submit">Run Query</button> -->
+    <!-- </form> -->
+
+    <!-- Stress Levels Table -->
+    <!-- <h2>Stress Level Categories</h2> -->
+    <!-- <table> -->
+        <!-- <tr> -->
+            <!-- <th>Category</th> -->
+            <!-- <th>Number of Records</th> -->
+        <!-- </tr> -->
+        <!-- <tr> -->
+            <!-- <td>Low (0)</td> -->
+            <!-- <td>{{ df[df.stress_level==0].shape[0] }}</td> -->
+        <!-- </tr> -->
+        <!-- <tr> -->
+            <!-- <td>Medium (1)</td> -->
+            <!-- <td>{{ df[df.stress_level==1].shape[0] }}</td> -->
+        <!-- </tr> -->
+        <!-- <tr> -->
+            <!-- <td>High (2)</td> -->
+            <!-- <td>{{ df[df.stress_level==2].shape[0] }}</td> -->
+        <!-- </tr> -->
+    <!-- </table> -->
+
+    <!-- Add New Data Section -->
+    <!-- <h2 class="centered-title">How Are You Feeling Today About Your...</h2> -->
+    <!-- <form method="POST" action="/add-data"> -->
+        <!-- {% for col in df.columns %} -->
+            <!-- {% if col == 'anxiety_level' or col == 'self_esteem' or col == 'depression' %} -->
+                <!-- {% set max_val = 30 %} -->
+            <!-- {% elif col == 'mental_health_history' %} -->
+                <!-- {% set max_val = 1 %} -->
+            <!-- {% elif col == 'stress_level' %} -->
+                <!-- {% set max_val = 2 %} -->
+            <!-- {% else %} -->
+                <!-- {% set max_val = 5 %} -->
+            <!-- {% endif %} -->
+            <!-- <div class="slider-row"> -->
+                <!-- <label for="{{ col }}">{{ col.replace('_', ' ').title() }}</label> -->
+                <!-- <input type="range" name="{{ col }}" min="0" max="{{ max_val }}" value="0" class="red-slider" -->
+                       <!-- oninput="this.nextElementSibling.value = this.value"> -->
+                <!-- <output>0</output> -->
+            <!-- </div> -->
+        <!-- {% endfor %} -->
+        <!-- <button type="submit">Add Data</button> -->
+    <!-- </form> -->
+
+<!-- </div> -->
+<!-- </body> -->
+<!-- </html> -->
